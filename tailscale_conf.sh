@@ -77,11 +77,17 @@ else
 fi
 
 echo -e "\n${BLUE}[4/4]${NC} Autenticando con tu cuenta de Tailscale..."
-# Levantar el servicio utilizando la Auth Key reutilizable para generar un identificador único
-tailscale up --authkey="$AUTH_KEY" --accept-dns=true --accept-routes=true
+if [ -n "$AUTH_KEY" ] && [[ "$AUTH_KEY" != tskey-auth-* ]]; then
+    echo -e "${YELLOW}[INFO]${NC} Autenticando usando la Auth Key proporcionada..."
+    tailscale up --authkey="$AUTH_KEY" --accept-dns=true --accept-routes=true
+else
+    echo -e "${YELLOW}[INFO]${NC} No se detectó Auth Key. Iniciando autenticación interactiva mediante URL..."
+    echo -e "${CYAN}${BOLD}[ATENCIÓN]${NC} Si es la primera vez, copia y abre la URL que aparecerá abajo en tu navegador:"
+    tailscale up --accept-dns=true --accept-routes=true
+fi
 
 if [ $? -ne 0 ]; then
-    echo -e "${RED}${BOLD}[ERROR]${NC} Falló el comando de autenticación automática."
+    echo -e "${RED}${BOLD}[ERROR]${NC} Falló el comando de autenticación de Tailscale."
     exit 1
 fi
 echo -e "${GREEN}[OK]${NC} Dispositivo registrado y en línea en tu Tailnet."
