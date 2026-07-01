@@ -17,18 +17,18 @@ Este repositorio contiene herramientas automatizadas para resolver conflictos de
 
 ## 🚀 Métodos de Instalación y Ejecución Rápida (One-Liners)
 
-Al tratarse de un repositorio **privado**, debes autenticar las solicitudes `curl` o `wget` usando un **Personal Access Token (PAT)** de GitHub. Reemplaza `TU_GITHUB_PAT` por tu token real.
+Al tratarse de un repositorio **público**, puedes ejecutar los scripts directamente en memoria sin necesidad de configurar credenciales de GitHub.
 
 ### Opción A: A través de `curl` (Recomendado)
 
 #### 1. Configurar Compatibilidad de Red (WARP + Tailscale + DNS)
 ```bash
-curl -fsSL -H "Authorization: token TU_GITHUB_PAT" https://raw.githubusercontent.com/bywarmx/tails_conf/main/setup_network_harmony.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/bywarmx/tails_conf/main/setup_network_harmony.sh | sudo bash
 ```
 
 #### 2. Instalar y Aprovisionar únicamente Tailscale (Auth Key)
 ```bash
-curl -fsSL -H "Authorization: token TU_GITHUB_PAT" https://raw.githubusercontent.com/bywarmx/tails_conf/main/tailscale_conf.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/bywarmx/tails_conf/main/tailscale_conf.sh | sudo bash
 ```
 
 ---
@@ -37,12 +37,12 @@ curl -fsSL -H "Authorization: token TU_GITHUB_PAT" https://raw.githubusercontent
 
 #### 1. Configurar Compatibilidad de Red (WARP + Tailscale + DNS)
 ```bash
-wget --header="Authorization: token TU_GITHUB_PAT" -qO- https://raw.githubusercontent.com/bywarmx/tails_conf/main/setup_network_harmony.sh | sudo bash
+wget -qO- https://raw.githubusercontent.com/bywarmx/tails_conf/main/setup_network_harmony.sh | sudo bash
 ```
 
 #### 2. Instalar y Aprovisionar únicamente Tailscale (Auth Key)
 ```bash
-wget --header="Authorization: token TU_GITHUB_PAT" -qO- https://raw.githubusercontent.com/bywarmx/tails_conf/main/tailscale_conf.sh | sudo bash
+wget -qO- https://raw.githubusercontent.com/bywarmx/tails_conf/main/tailscale_conf.sh | sudo bash
 ```
 
 ---
@@ -51,7 +51,7 @@ wget --header="Authorization: token TU_GITHUB_PAT" -qO- https://raw.githubuserco
 
 Si prefieres descargar el repositorio localmente, inspeccionar el código y ejecutar de forma manual:
 
-1. **Clona el repositorio** (autenticándote con tu PAT):
+1. **Clona el repositorio**:
    ```bash
    git clone https://github.com/bywarmx/tails_conf.git
    cd tails_conf
